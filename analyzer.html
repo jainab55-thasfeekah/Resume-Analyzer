@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Analyze Resume · ZenCV{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="text-center mb-4 reveal">
+      <span class="section-eyebrow">Resume Analyzer</span>
+      <h1 class="display-5 fw-bold mb-2">Get your <span class="gradient-text">ATS score</span> instantly</h1>
+      <p class="text-muted">
+        Drop your resume below. We'll extract the text, score it across 7 dimensions,
+        and surface the exact gaps to fix.
+      </p>
+    </div>
+
+    <div class="card p-4 p-md-5 reveal">
+      <form action="{{ url_for('analyze_resume') }}" method="post" enctype="multipart/form-data">
+        <label for="resume" class="upload-dropzone">
+          <div class="upload-icon-wrap">
+            <i class="bi bi-cloud-arrow-up"></i>
+          </div>
+          <h5 class="fw-bold mb-1">Drop your resume here</h5>
+          <span data-default-hint class="text-muted small">or click to browse · PDF or DOCX · max 8 MB</span>
+          <span data-file-name class="badge text-bg-light mt-3 d-none px-3 py-2"></span>
+          <input id="resume" name="resume" type="file" accept=".pdf,.docx" class="d-none" required>
+        </label>
+
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-magic me-2"></i> Analyze Resume
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="row text-center mt-5 stagger g-3">
+      <div class="col-md-4 reveal">
+        <div class="card p-3 h-100">
+          <i class="bi bi-speedometer2 fs-3 gradient-text mb-1"></i>
+          <h6 class="mt-1 mb-1">ATS Score</h6>
+          <small class="text-muted">7-dimension scoring</small>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="card p-3 h-100">
+          <i class="bi bi-search fs-3 gradient-text mb-1"></i>
+          <h6 class="mt-1 mb-1">Keyword Gaps</h6>
+          <small class="text-muted">Skills you're missing</small>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="card p-3 h-100">
+          <i class="bi bi-lightbulb fs-3 gradient-text mb-1"></i>
+          <h6 class="mt-1 mb-1">Suggestions</h6>
+          <small class="text-muted">Concrete next steps</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
